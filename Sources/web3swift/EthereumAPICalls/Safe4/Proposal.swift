@@ -60,7 +60,7 @@ public extension Proposal {
     }
 
     func getVoteInfo(_ id: BigUInt, _ start: BigUInt, _ count: BigUInt) async throws -> [ProposalVoteInfo] {
-        return try await contract.queryStructList("getVoteInfo", parameters: [id, start, count], outType: [ProposalVoteInfo].self)
+        return try await contract.queryStructList("getVoteInfo", parameters: [id, start, count], outType: ProposalVoteInfo.self)
     }
 
     func getRewardIDs(_ id: BigUInt) async throws -> [BigUInt] {
