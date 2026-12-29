@@ -44,7 +44,7 @@ class SuperNodeTest: LocalTestCase {
         let web3 = try await Web3.new(LocalTestCase.url, network: Networks.fromInt(6666666))
         // sn: 0xa5cec2b8cda30da3f3170b4505cb44226b6c9dd2, privateKey: 0x7b281a9ba16001feb62a5929526ef8f69d6550c6acdc3f0579c69199c0b6a010
         let privateKey = Data(hex: "0x7b281a9ba16001feb62a5929526ef8f69d6550c6acdc3f0579c69199c0b6a010")
-        let txid = try await web3.safe4.supernode.quit(privateKey: privateKey, id: 34)
+        let txid = try await web3.safe4.supernode.quit(privateKey: privateKey, id: 34, lockID: 65428)
         print(txid)
         XCTAssertNotEqual(txid, nil)
     }
@@ -53,8 +53,7 @@ class SuperNodeTest: LocalTestCase {
         let web3 = try await Web3.new(LocalTestCase.url, network: Networks.fromInt(6666666))
         // sn: 0xa5cec2b8cda30da3f3170b4505cb44226b6c9dd2, privateKey: 0x7b281a9ba16001feb62a5929526ef8f69d6550c6acdc3f0579c69199c0b6a010
         let privateKey = Data(hex: "0x7b281a9ba16001feb62a5929526ef8f69d6550c6acdc3f0579c69199c0b6a010")
-        let partner = EthereumAddress("0xa5cec2b8cda30da3f3170b4505cb44226b6c9dd2")!
-        let txid = try await web3.safe4.supernode.remove(privateKey: privateKey, id: 34, partner: partner)
+        let txid = try await web3.safe4.supernode.remove(privateKey: privateKey, id: 34, lockID: 65427)
         print(txid)
         XCTAssertNotEqual(txid, nil)
     }

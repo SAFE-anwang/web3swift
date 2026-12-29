@@ -25,12 +25,12 @@ public extension SuperNode {
         return try await logic.call(privateKey: privateKey, method: "turnRegister", parameters: [addr, lockID])
     }
 
-    func quit(privateKey: Data, id: BigUInt) async throws -> String {
-        return try await logic.call(privateKey: privateKey, method: "quit", parameters: [id])
+    func quit(privateKey: Data, id: BigUInt, lockID: BigUInt) async throws -> String {
+        return try await logic.call(privateKey: privateKey, method: "quit", parameters: [id, lockID])
     }
 
-    func remove(privateKey: Data, id: BigUInt, partner: EthereumAddress) async throws -> String {
-        return try await logic.call(privateKey: privateKey, method: "remove", parameters: [id, partner])
+    func remove(privateKey: Data, id: BigUInt, lockID: BigUInt) async throws -> String {
+        return try await logic.call(privateKey: privateKey, method: "remove", parameters: [id, lockID])
     }
 
     func changeAddress(privateKey: Data, addr: EthereumAddress, newAddr: EthereumAddress) async throws -> String {
